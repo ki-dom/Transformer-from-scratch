@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Training outputs
+runs/
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Virtual environment
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
