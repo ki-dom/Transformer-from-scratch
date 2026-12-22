@@ -126,7 +126,17 @@ def get_ds(config, logger):
     return train_loader, valid_loader, tokenizer_src, tokenizer_tgt
 
 def get_model(config, src_vocab_size, tgt_vocab_size):
-    model = build_transformer(src_vocab_size, tgt_vocab_size, config['max_len'], config['max_len'], config['d_model'])
+    model = build_transformer(
+    src_vocab_size,
+    tgt_vocab_size,
+    config['max_len'],
+    config['max_len'],
+    d_model=config['d_model'],
+    N=config['N'],
+    h=config['h'],
+    dff=config['dff'],
+    dropout=config['dropout']
+)
     return model
 
 def set_seed(seed):
