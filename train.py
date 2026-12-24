@@ -103,8 +103,8 @@ def get_or_build_tokenizer(config, ds, lang):
     return tokenizer
 
 def get_ds(config, logger):
-    train_raw_ds = load_dataset("parquet", data_files="./dataset/processed2/train.parquet")
-    valid_raw_ds = load_dataset("parquet", data_files="./dataset/processed2/valid.parquet")
+    train_raw_ds = load_dataset("parquet", data_files="./dataset/processed/train.parquet")
+    valid_raw_ds = load_dataset("parquet", data_files="./dataset/processed/valid.parquet")
 
     tokenizer_src = get_or_build_tokenizer(config, train_raw_ds, 'zh')
     tokenizer_tgt = get_or_build_tokenizer(config, train_raw_ds, 'en')
