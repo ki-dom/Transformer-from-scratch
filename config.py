@@ -10,18 +10,18 @@ def get_config():
         "seed": 42,
 
         # Model
-        "max_len": 80,
-        "d_model": 1024,
-        "N": 8,
-        "h": 8,
-        "dff": 2048,
+        "max_len": 112,
+        "d_model": 512,
+        "N": 6,
+        "h": 4,
+        "dff": 1024,
         "dropout": 0.1,
 
         # Path
         "tokenizer_path": "./tokenizer_files",
         "experiment_path": "./runs",
+        "resume_path": None,
 
         # Device
-        "device": "cuda",
-        "resume_path": None,
+        "device": "cuda:3",
     }

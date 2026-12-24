@@ -24,7 +24,7 @@ from model import build_transformer
 
 from config import get_config
 
-import torchmetrics
+import sacrebleu
 
 import math
 
@@ -61,20 +61,14 @@ def run_validation(model, valid_loader, tokenizer_src, tokenizer_tgt, device, lo
                 f.write(f"Predicted: {model_out_text}\n")
                 f.write("-" * 50 + "\n")
 
-    # Evaluate the character error rate
-    # Compute the char error rate 
-    metric = torchmetrics.CharErrorRate()
-    cer = metric(predicted_texts, target_texts)
-
-    # Compute the word error rate
-    metric = torchmetrics.WordErrorRate()
-    wer = metric(predicted_texts, target_texts)
-
     # Compute the BLEU metric
-    metric = torchmetrics.BLEUScore()
-    bleu = metric(predicted_texts, [[text] for text in target_texts])
+    bleu = sacrebleu.corpus_bleu(
+        predicted_texts,
+        [target_texts],
+        tokenize="13a"
+    )
 
-    return cer.item(), wer.item(), bleu.item()
+    return bleu.score
 
 
 def get_all_sentences(ds, lang):
@@ -89,7 +83,7 @@ def get_or_build_tokenizer(config, ds, lang):
             tokenizer = Tokenizer(BPE(unk_token="[UNK]"))
             tokenizer.pre_tokenizer = BertPreTokenizer()
             tokenizer.decoder = BPEDecoder(suffix="</w>")
-            trainer = BpeTrainer(special_tokens=['[UNK]', '[SOS]', '[EOS]', '[PAD]'], min_frequency=2, end_of_word_suffix="</w>")
+            trainer = BpeTrainer(special_tokens=['[UNK]', '[SOS]', '[EOS]', '[PAD]'], min_frequency=2, end_of_word_suffix="</w>", vocab_size=16000)
             tokenizer.train_from_iterator(get_all_sentences(ds, lang), trainer=trainer)
             tokenizer.save(tokenizer_path)
         else:
@@ -99,7 +93,7 @@ def get_or_build_tokenizer(config, ds, lang):
             os.makedirs(os.path.dirname(tokenizer_path), exist_ok=True)
             tokenizer = Tokenizer(BPE(unk_token="[UNK]"))
             tokenizer.pre_tokenizer = BertPreTokenizer()
-            trainer = BpeTrainer(special_tokens=['[UNK]', '[SOS]', '[EOS]', '[PAD]'], min_frequency=2)
+            trainer = BpeTrainer(special_tokens=['[UNK]', '[SOS]', '[EOS]', '[PAD]'], min_frequency=2, vocab_size=8000)
             tokenizer.train_from_iterator(get_all_sentences(ds, lang), trainer=trainer)
             tokenizer.save(tokenizer_path)
         else:
@@ -109,8 +103,8 @@ def get_or_build_tokenizer(config, ds, lang):
     return tokenizer
 
 def get_ds(config, logger):
-    train_raw_ds = load_dataset("parquet", data_files="./dataset/processed/train.parquet")
-    valid_raw_ds = load_dataset("parquet", data_files="./dataset/processed/valid.parquet")
+    train_raw_ds = load_dataset("parquet", data_files="./dataset/processed2/train.parquet")
+    valid_raw_ds = load_dataset("parquet", data_files="./dataset/processed2/valid.parquet")
 
     tokenizer_src = get_or_build_tokenizer(config, train_raw_ds, 'zh')
     tokenizer_tgt = get_or_build_tokenizer(config, train_raw_ds, 'en')
@@ -321,24 +315,16 @@ def train_model(config):
             'global_step': global_step
         }, save_file)
 
-        cer, wer, bleu = run_validation(
+        bleu = run_validation(
             model, valid_loader, tokenizer_src, tokenizer_tgt,
             device, logger, config, epoch, time
         )
 
         # Record validation metrics
         epochs.append(epoch + 1)
-        cer_list.append(cer)
-        wer_list.append(wer)
         bleu_list.append(bleu)
 
         # Save validation curves
-        plot_curve(epochs, cer_list, "Epoch", "CER",
-                   "Character Error Rate", figure_dir / "cer.png")
-
-        plot_curve(epochs, wer_list, "Epoch", "WER",
-                   "Word Error Rate", figure_dir / "wer.png")
-
         plot_curve(epochs, bleu_list, "Epoch", "BLEU",
                    "BLEU Score", figure_dir / "bleu.png")
 
