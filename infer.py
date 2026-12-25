@@ -8,6 +8,8 @@ from decode import greedy_decode
 from train import get_model
 from config import get_config
 
+import readline
+
 def load_model(config, checkpoint_path):
     device = config['device']
 
