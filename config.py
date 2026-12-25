@@ -24,4 +24,7 @@ def get_config():
 
         # Device
         "device": "cuda:3",
+
+        # Test
+        "test_checkpoint_path": "./runs/2026-12-24_16-40-12/checkpoint/model_epoch_9.pt",
     }

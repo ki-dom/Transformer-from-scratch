@@ -65,7 +65,8 @@ def run_validation(model, valid_loader, tokenizer_src, tokenizer_tgt, device, lo
     bleu = sacrebleu.corpus_bleu(
         predicted_texts,
         [target_texts],
-        tokenize="13a"
+        tokenize="13a",
+        force=True
     )
 
     return bleu.score
