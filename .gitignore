@@ -2,11 +2,6 @@
 __pycache__/
 *.py[cod]
 
-# Model checkpoints
-*.pt
-*.pth
-*.ckpt
-
 # Virtual environment
 .venv/
 venv/
