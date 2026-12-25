@@ -73,7 +73,7 @@ def translate(model, text, tokenizer_src, tokenizer_tgt, device, config):
     model_output = decode(
         model, enc_input, enc_mask,
         tokenizer_src, tokenizer_tgt,
-        config['max_len'], device
+        config, device
     )
 
     # Decode token IDs

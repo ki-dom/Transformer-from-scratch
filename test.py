@@ -57,7 +57,7 @@ def run_test(model, test_loader, tokenizer_src, tokenizer_tgt, device, config, s
             model_output = decode(
                 model, enc_input, enc_mask,
                 tokenizer_src, tokenizer_tgt,
-                config['max_len'], device
+                config, device
             )
 
             src_text = batch['src_text'][0]
