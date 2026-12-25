@@ -251,8 +251,6 @@ def train_model(config):
 
     # Validation metrics
     epochs = []
-    cer_list = []
-    wer_list = []
     bleu_list = []
 
     if config['resume_path'] is not None:
