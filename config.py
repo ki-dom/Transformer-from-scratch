@@ -27,4 +27,9 @@ def get_config():
 
         # Test
         "test_checkpoint_path": "./runs/2026-12-24_16-40-12/checkpoint/model_epoch_9.pt",
+
+        # Decode
+        "decode_method": "greedy",
+        "beam_size": 4,
+        "length_penalty": 0.6,
     }

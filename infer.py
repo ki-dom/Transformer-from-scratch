@@ -4,7 +4,7 @@ from tokenizers import Tokenizer
 
 import torch
 
-from decode import greedy_decode
+from decode import decode
 from train import get_model
 from config import get_config
 
@@ -69,8 +69,8 @@ def translate(model, text, tokenizer_src, tokenizer_tgt, device, config):
     enc_mask = (enc_input != pad_token).unsqueeze(1).unsqueeze(1).int()
     # (1, 1, 1, seq_len)
 
-    # Greedy decode
-    model_output = greedy_decode(
+    # decode
+    model_output = decode(
         model, enc_input, enc_mask,
         tokenizer_src, tokenizer_tgt,
         config['max_len'], device

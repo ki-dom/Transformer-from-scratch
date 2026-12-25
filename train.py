@@ -13,7 +13,7 @@ from tokenizers.decoders import BPEDecoder
 from datasets import load_dataset
 
 from dataset import TranslationDataset
-from decode import greedy_decode
+from decode import decode
 
 import torch
 from torch.utils.data import DataLoader
@@ -43,7 +43,7 @@ def run_validation(model, valid_loader, tokenizer_src, tokenizer_tgt, device, lo
             enc_input = batch['enc_input'].to(device) # (bs, max_len)
             enc_mask = batch['enc_mask'].to(device) # (bs, 1, 1, max_len)
 
-            model_output = greedy_decode(model, enc_input, enc_mask, tokenizer_src, tokenizer_tgt, config['max_len'], device)
+            model_output = decode(model, enc_input, enc_mask, tokenizer_src, tokenizer_tgt, config['max_len'], device)
 
             src_text = batch['src_text'][0]
             tgt_text = batch['tgt_text'][0]

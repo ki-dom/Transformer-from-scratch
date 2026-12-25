@@ -8,7 +8,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from dataset import TranslationDataset
-from decode import greedy_decode
+from decode import decode
 from train import get_model
 from config import get_config
 
@@ -54,7 +54,7 @@ def run_test(model, test_loader, tokenizer_src, tokenizer_tgt, device, config, s
             enc_input = batch['enc_input'].to(device) # (bs, max_len)
             enc_mask = batch['enc_mask'].to(device) # (bs, 1, 1, max_len)
 
-            model_output = greedy_decode(
+            model_output = decode(
                 model, enc_input, enc_mask,
                 tokenizer_src, tokenizer_tgt,
                 config['max_len'], device
