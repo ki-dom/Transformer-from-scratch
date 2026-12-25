@@ -2,9 +2,6 @@
 __pycache__/
 *.py[cod]
 
-# Training outputs
-runs/
-
 # Model checkpoints
 *.pt
 *.pth
