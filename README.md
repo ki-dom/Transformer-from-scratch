@@ -14,7 +14,7 @@
 
 ## 快速开始
 
-在 Linux 上安装 [Git LFS](https://git-lfs.com/) 和 Conda 后，下载代码和数据，然后使用 [environment.yaml](environment.yaml) 创建环境。
+在 Linux 上安装 [Git LFS](https://git-lfs.com/) 和 Conda 后，下载代码、数据和模型权重，然后使用 [environment.yaml](environment.yaml) 创建环境。
 
 ```bash
 git lfs install
@@ -26,7 +26,7 @@ conda env create -f environment.yaml
 conda activate learn
 ```
 
-### 训练
+### 训练（可选）
 
 在 [config.py](config.py) 中设置 `device`。默认值为 `cuda:3`，单卡环境请改为 `cuda:0`。
 
@@ -38,7 +38,9 @@ python train.py
 
 ### 翻译与测试
 
-仓库不含模型权重。训练后，将 [config.py](config.py) 中的 `test_checkpoint_path` 指向生成的 `.pt` 文件。`decode_method` 默认为 `"greedy"`，改为 `"beam_search"` 即可启用束搜索。
+仓库已通过 Git LFS 提供训练好的模型权重，默认加载第 10 轮的 `model_epoch_9.pt`。在 [config.py](config.py) 中设置好 `device` 后，即可直接翻译或测试，无需重新训练。
+
+`decode_method` 默认为 `"greedy"`，改为 `"beam_search"` 即可启用束搜索。
 
 ```bash
 python infer.py  # 交互式翻译
